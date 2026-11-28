@@ -217,4 +217,8 @@ app.put('/api/admin/settings', auth(['admin']), wrap(async (req, res) => {
   await sb.from('platform_settings').update(patch).eq('id', 1); res.json(await settings());
 }));
 
-app.listen(process.env.PORT || 4000, () => console.log('ANVAYA API running'));
+if (process.env.VERCEL !== '1') {
+  app.listen(process.env.PORT || 4000, () => console.log('ANVAYA API running'));
+}
+
+export default app;

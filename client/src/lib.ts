@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { createContext, useContext } from 'react';
 export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY);
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+const API = import.meta.env.PROD ? '' : (import.meta.env.VITE_API_URL || 'http://localhost:4000');
 export async function api(path: string, opts: { method?: string; body?: unknown } = {}) {
   const { data } = await supabase.auth.getSession();
   const r = await fetch(API + '/api' + path, { method: opts.method || 'GET',
