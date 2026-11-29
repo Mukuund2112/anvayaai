@@ -14,10 +14,10 @@ export async function api(path: string, opts: { method?: string; body?: unknown 
 export const inr = (n: number) => '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 export const CATS = ['Clothing', 'Footwear', 'Perfumes', 'Accessories'];
 export const IMG: Record<string, string> = {
-  Clothing: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=70',
-  Footwear: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=70',
-  Perfumes: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=800&q=70',
-  Accessories: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&q=70' };
+  Clothing: '/images/anvaya1.jpeg',
+  Footwear: '/images/anvaya2.jpeg',
+  Perfumes: '/images/anvaya3.jpeg',
+  Accessories: '/images/anvaya4.jpeg' };
 export type Me = { id: string; role: 'buyer' | 'seller' | 'admin'; full_name: string; company?: string; address?: string; phone?: string; gstin?: string } | null;
 export const MeCtx = createContext<Me>(null);
 export const useMe = () => useContext(MeCtx);
