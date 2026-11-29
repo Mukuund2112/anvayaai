@@ -15,8 +15,8 @@ export const inr = (n: number) => '₹' + Number(n).toLocaleString('en-IN', { ma
 export const CATS = ['Clothing', 'Footwear', 'Perfumes', 'Accessories'];
 export const IMG: Record<string, string> = {
   Clothing: '/images/anvaya1.jpeg',
-  Footwear: '/images/anvaya2.jpeg',
-  Perfumes: '/images/anvaya3.jpeg',
+  Perfumes: '/images/anvaya2.jpeg',
+  Footwear: '/images/anvaya3.jpeg',
   Accessories: '/images/anvaya4.jpeg' };
 export type Me = { id: string; role: 'buyer' | 'seller' | 'admin'; full_name: string; company?: string; address?: string; phone?: string; gstin?: string } | null;
 export const MeCtx = createContext<Me>(null);
